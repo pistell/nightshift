@@ -1,4 +1,4 @@
-.PHONY: build test test-verbose test-race coverage coverage-html lint clean deps check install calibrate-providers install-hooks help
+.PHONY: build build-commit-normalize test test-verbose test-race coverage coverage-html lint clean deps check install calibrate-providers install-hooks install-commit-hook help
 
 # Binary name
 BINARY=nightshift
@@ -7,6 +7,10 @@ PKG=./cmd/nightshift
 # Build the binary
 build:
 	go build -o $(BINARY) $(PKG)
+
+# Build the commit message normalizer helper binary
+build-commit-normalize:
+	go build -o commit-normalize ./cmd/commit-normalize
 
 # Install the binary to your Go bin directory
 install:
@@ -49,6 +53,7 @@ lint:
 # Clean build artifacts
 clean:
 	rm -f $(BINARY)
+	rm -f commit-normalize
 	rm -f coverage.out
 	rm -f coverage.html
 
@@ -64,6 +69,7 @@ check: test lint
 help:
 	@echo "Available targets:"
 	@echo "  build         - Build the binary"
+	@echo "  build-commit-normalize - Build the commit-normalize helper binary"
 	@echo "  test          - Run all tests"
 	@echo "  test-verbose  - Run tests with verbose output"
 	@echo "  test-race     - Run tests with race detection"
@@ -75,10 +81,16 @@ help:
 	@echo "  check         - Run tests and lint"
 	@echo "  install       - Build and install to Go bin directory"
 	@echo "  calibrate-providers - Compare local Claude/Codex session usage for calibration"
-	@echo "  install-hooks  - Install git pre-commit hook"
+	@echo "  install-hooks  - Install all git hooks (pre-commit + commit-msg)"
+	@echo "  install-commit-hook - Install the commit-msg normalizer hook"
 	@echo "  help          - Show this help"
 
-# Install git pre-commit hook
-install-hooks:
+# Install all git hooks (pre-commit + commit-msg)
+install-hooks: install-commit-hook
 	@ln -sf ../../scripts/pre-commit.sh .git/hooks/pre-commit
 	@echo "✓ pre-commit hook installed (.git/hooks/pre-commit → scripts/pre-commit.sh)"
+
+# Install the commit-msg hook that normalizes commit messages
+install-commit-hook:
+	@ln -sf ../../scripts/commit-msg.sh .git/hooks/commit-msg
+	@echo "✓ commit-msg hook installed (.git/hooks/commit-msg → scripts/commit-msg.sh)"
