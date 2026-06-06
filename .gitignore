@@ -5,6 +5,7 @@
 *.so
 *.dylib
 /nightshift
+/commit-normalize
 
 # Test binary, built with `go test -c`
 *.test

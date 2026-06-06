@@ -258,20 +258,69 @@ Each task has a default cooldown interval to prevent the same task from running 
 
 ## Development
 
-### Pre-commit hooks
+### Git hooks
 
-Install the git pre-commit hook to catch formatting and vet issues before pushing:
+Install the git hooks to catch issues and standardize commit messages before pushing:
 
 ```bash
 make install-hooks
 ```
 
-This symlinks `scripts/pre-commit.sh` into `.git/hooks/pre-commit`. The hook runs:
-- **gofmt** — flags any staged `.go` files that need formatting
-- **go vet** — catches common correctness issues
-- **go build** — ensures the project compiles
+This symlinks both hooks into `.git/hooks/`:
 
-To bypass in a pinch: `git commit --no-verify`
+- **pre-commit** (`scripts/pre-commit.sh`) runs **gofmt** on staged `.go` files,
+  **go vet**, and **go build**.
+- **commit-msg** (`scripts/commit-msg.sh`) normalizes the message via
+  `commit-normalize` (see below).
+
+To install only the commit-msg hook: `make install-commit-hook`.
+To bypass in a pinch: `git commit --no-verify`.
+
+### Commit message normalization
+
+`commit-normalize` standardizes commit messages to the [Conventional
+Commits](https://www.conventionalcommits.org/) format and powers the commit-msg
+hook. The standard message layout is:
+
+```
+type(scope): subject
+
+Optional body, wrapped at 72 columns and separated from the subject by a
+single blank line.
+
+Trailer-Key: value
+```
+
+Rules applied:
+
+- **Header** is coerced to `type(scope): subject`. The type is lowercased and
+  common aliases are mapped (`feature`→`feat`, `bugfix`→`fix`, `doc`→`docs`, …).
+  Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
+  `build`, `ci`, `chore`, `revert`.
+- **Subject** is trimmed, has its trailing period removed, is lowercased (unless
+  it starts with an acronym/identifier like `API` or `GitHub`), and is truncated
+  to a 72-column hard cap (50 is the recommended soft cap).
+- **Body** paragraphs are reflowed to 72 columns; blank lines, indented blocks,
+  fenced code, and list items are preserved verbatim. Exactly one blank line
+  separates the subject from the body.
+- **Trailers** (`Co-authored-by`, `Signed-off-by`, `Nightshift-Task`, …) are
+  preserved verbatim and separated from the body by one blank line.
+- Normalization is **idempotent** — running it on an already-standard message is
+  a no-op.
+
+```bash
+# Build the helper binary
+make build-commit-normalize
+
+# Validate a message (exits non-zero on violations) — useful in CI
+git log -1 --format=%B | ./commit-normalize --check -
+
+# Rewrite a message file in place (what the hook does)
+./commit-normalize --write .git/COMMIT_EDITMSG
+
+# Preview the normalized form with a report of what changed
+./commit-normalize --diff .git/COMMIT_EDITMSG
+```
 
 ## Uninstalling
 
