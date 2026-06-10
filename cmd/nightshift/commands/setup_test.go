@@ -52,7 +52,7 @@ func TestApplyBudgetEdit_ReservePercentBounds(t *testing.T) {
 func TestHandleProjectsInput_RejectsFilePath(t *testing.T) {
 	tmpDir := t.TempDir()
 	filePath := filepath.Join(tmpDir, "not-a-dir.txt")
-	if err := os.WriteFile(filePath, []byte("x"), 0644); err != nil {
+	if err := os.WriteFile(filePath, []byte("x"), 0o644); err != nil {
 		t.Fatalf("write temp file: %v", err)
 	}
 
@@ -99,7 +99,7 @@ func TestHandleTaskInput_NoTasksDoesNotPanic(t *testing.T) {
 func TestEnsurePathInShell_SubstringDoesNotBlockInsert(t *testing.T) {
 	tmpDir := t.TempDir()
 	cfgPath := filepath.Join(tmpDir, ".zshrc")
-	if err := os.WriteFile(cfgPath, []byte("export PATH=\"$PATH:/opt/bin2\"\n"), 0644); err != nil {
+	if err := os.WriteFile(cfgPath, []byte("export PATH=\"$PATH:/opt/bin2\"\n"), 0o644); err != nil {
 		t.Fatalf("seed config: %v", err)
 	}
 
@@ -123,7 +123,7 @@ func TestEnsurePathInShell_SubstringDoesNotBlockInsert(t *testing.T) {
 func TestEnsurePathInShell_ExactPathNoChange(t *testing.T) {
 	tmpDir := t.TempDir()
 	cfgPath := filepath.Join(tmpDir, ".zshrc")
-	if err := os.WriteFile(cfgPath, []byte("export PATH=\"$PATH:/opt/bin\"\n"), 0644); err != nil {
+	if err := os.WriteFile(cfgPath, []byte("export PATH=\"$PATH:/opt/bin\"\n"), 0o644); err != nil {
 		t.Fatalf("seed config: %v", err)
 	}
 

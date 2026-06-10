@@ -58,7 +58,7 @@ type Manager struct {
 func NewManager(cfg Config) (*Manager, error) {
 	// Ensure audit log directory exists
 	if cfg.AuditLogPath != "" {
-		if err := os.MkdirAll(cfg.AuditLogPath, 0700); err != nil {
+		if err := os.MkdirAll(cfg.AuditLogPath, 0o700); err != nil {
 			return nil, fmt.Errorf("creating audit log dir: %w", err)
 		}
 	}
@@ -87,7 +87,7 @@ func (m *Manager) IsFirstRun() bool {
 // MarkFirstRunComplete marks that first run setup is complete.
 func (m *Manager) MarkFirstRunComplete() error {
 	dir := filepath.Dir(m.config.FirstRunFile)
-	if err := os.MkdirAll(dir, 0755); err != nil {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("creating dir: %w", err)
 	}
 	f, err := os.Create(m.config.FirstRunFile)

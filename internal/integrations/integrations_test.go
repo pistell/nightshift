@@ -71,7 +71,7 @@ This is a test project.
 - Use Go idioms
 - Write tests
 `
-	if err := os.WriteFile(filepath.Join(tmpDir, "claude.md"), []byte(claudeMD), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(tmpDir, "claude.md"), []byte(claudeMD), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

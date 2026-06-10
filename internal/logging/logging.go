@@ -89,7 +89,7 @@ func New(cfg Config) (*Logger, error) {
 	// Create log directory
 	if cfg.Path != "" {
 		cfg.Path = expandPath(cfg.Path)
-		if err := os.MkdirAll(cfg.Path, 0755); err != nil {
+		if err := os.MkdirAll(cfg.Path, 0o755); err != nil {
 			return nil, fmt.Errorf("creating log dir: %w", err)
 		}
 	}
@@ -104,7 +104,7 @@ func New(cfg Config) (*Logger, error) {
 	// File output if path specified
 	if cfg.Path != "" {
 		logFile := logger.currentLogPath()
-		f, err := os.OpenFile(logFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0644)
+		f, err := os.OpenFile(logFile, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 		if err != nil {
 			return nil, fmt.Errorf("opening log file: %w", err)
 		}

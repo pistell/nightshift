@@ -74,7 +74,7 @@ func TestAgentsMDReader_Read_Success(t *testing.T) {
 - No shell access
 - Read-only for config files
 `
-	if err := os.WriteFile(filepath.Join(tmpDir, "AGENTS.md"), []byte(content), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(tmpDir, "AGENTS.md"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -125,7 +125,7 @@ func TestAgentsMDReader_Read_LowercaseFilename(t *testing.T) {
 	defer func() { _ = os.RemoveAll(tmpDir) }()
 
 	content := "# Agents"
-	if err := os.WriteFile(filepath.Join(tmpDir, "agents.md"), []byte(content), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(tmpDir, "agents.md"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

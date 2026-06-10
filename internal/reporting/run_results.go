@@ -25,14 +25,14 @@ func SaveRunResults(results *RunResults, path string) error {
 	if results == nil {
 		return fmt.Errorf("results cannot be nil")
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return fmt.Errorf("creating results dir: %w", err)
 	}
 	payload, err := json.MarshalIndent(results, "", "  ")
 	if err != nil {
 		return fmt.Errorf("encoding results: %w", err)
 	}
-	if err := os.WriteFile(path, payload, 0644); err != nil {
+	if err := os.WriteFile(path, payload, 0o644); err != nil {
 		return fmt.Errorf("writing results: %w", err)
 	}
 	return nil

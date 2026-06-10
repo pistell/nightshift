@@ -319,10 +319,10 @@ func TestBackwardCompat_SamePath(t *testing.T) {
 
 	// Create a real file
 	realPath := filepath.Join(tmpDir, "real", "bin", "nightshift")
-	if err := os.MkdirAll(filepath.Dir(realPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(realPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(realPath, []byte("#!/bin/sh"), 0755); err != nil {
+	if err := os.WriteFile(realPath, []byte("#!/bin/sh"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -333,7 +333,7 @@ func TestBackwardCompat_SamePath(t *testing.T) {
 
 	// Create symlink
 	linkPath := filepath.Join(tmpDir, "link", "bin", "nightshift")
-	if err := os.MkdirAll(filepath.Dir(linkPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(linkPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.Symlink(realPath, linkPath); err != nil {
@@ -359,17 +359,17 @@ func TestBackwardCompat_InstallBinaryPreservesExisting(t *testing.T) {
 
 	// Create source file
 	srcPath := filepath.Join(tmpDir, "src", "nightshift")
-	if err := os.MkdirAll(filepath.Dir(srcPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(srcPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	srcContent := []byte("#!/bin/sh\necho hello")
-	if err := os.WriteFile(srcPath, srcContent, 0755); err != nil {
+	if err := os.WriteFile(srcPath, srcContent, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	// Copy to destination
 	dstPath := filepath.Join(tmpDir, "dst", "nightshift")
-	if err := os.MkdirAll(filepath.Dir(dstPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(dstPath), 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -387,7 +387,7 @@ func TestBackwardCompat_InstallBinaryPreservesExisting(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if dstInfo.Mode().Perm()&0100 == 0 {
+	if dstInfo.Mode().Perm()&0o100 == 0 {
 		t.Error("destination file is not executable")
 	}
 

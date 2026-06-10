@@ -19,7 +19,7 @@ func (e *mockExitError) Error() string {
 
 // writeTestFile is a helper to write test files.
 func writeTestFile(path, content string) error {
-	return os.WriteFile(path, []byte(content), 0644)
+	return os.WriteFile(path, []byte(content), 0o644)
 }
 
 // containsString checks if a string contains a substring.
@@ -78,7 +78,6 @@ func TestCopilotAgent_Execute_Success(t *testing.T) {
 		Prompt:  "how to list files",
 		WorkDir: "/project",
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -121,7 +120,6 @@ func TestCopilotAgent_Execute_JSONOutput(t *testing.T) {
 	result, err := agent.Execute(context.Background(), ExecuteOptions{
 		Prompt: "list files",
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -196,7 +194,6 @@ func TestCopilotAgent_Execute_WithFiles(t *testing.T) {
 		Prompt: "analyze this file",
 		Files:  []string{testFile},
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -227,7 +224,6 @@ func TestCopilotAgent_ExecuteWithFiles(t *testing.T) {
 	agent := NewCopilotAgent(WithCopilotRunner(mock))
 
 	result, err := agent.ExecuteWithFiles(context.Background(), "test prompt", []string{testFile}, "/workdir")
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}

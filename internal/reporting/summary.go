@@ -253,12 +253,12 @@ func (g *Generator) Save(summary *Summary, path string) error {
 
 	// Ensure directory exists
 	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, 0755); err != nil {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return fmt.Errorf("creating summary directory: %w", err)
 	}
 
 	// Write file
-	if err := os.WriteFile(path, []byte(summary.Content), 0644); err != nil {
+	if err := os.WriteFile(path, []byte(summary.Content), 0o644); err != nil {
 		return fmt.Errorf("writing summary file: %w", err)
 	}
 

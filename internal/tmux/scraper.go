@@ -11,10 +11,8 @@ import (
 	"time"
 )
 
-var (
-	// ErrTmuxNotFound indicates tmux is not installed.
-	ErrTmuxNotFound = errors.New("tmux not found")
-)
+// ErrTmuxNotFound indicates tmux is not installed.
+var ErrTmuxNotFound = errors.New("tmux not found")
 
 // UsageResult captures scraped usage metadata.
 type UsageResult struct {
@@ -191,8 +189,10 @@ func ScrapeCodexUsage(ctx context.Context) (UsageResult, error) {
 	}, nil
 }
 
-var claudeWeekRegex = regexp.MustCompile(`(?i)current\s+week`)
-var codexWeekRegex = regexp.MustCompile(`(?i)weekly\s+limit`)
+var (
+	claudeWeekRegex = regexp.MustCompile(`(?i)current\s+week`)
+	codexWeekRegex  = regexp.MustCompile(`(?i)weekly\s+limit`)
+)
 
 func parseClaudeWeeklyPct(output string) (float64, error) {
 	output = StripANSI(output)

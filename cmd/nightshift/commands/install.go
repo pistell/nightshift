@@ -55,7 +55,7 @@ func init() {
 }
 
 // runInstall implements the install command
-func runInstall(cmd *cobra.Command, args []string) error {
+func runInstall(_ *cobra.Command, args []string) error {
 	// Determine service type
 	serviceType := ""
 	if len(args) > 0 {
@@ -131,7 +131,7 @@ func installLaunchd(binaryPath string, cfg *config.Config) error {
 
 	// Ensure LaunchAgents directory exists
 	launchAgentsDir := filepath.Join(home, "Library", "LaunchAgents")
-	if err := os.MkdirAll(launchAgentsDir, 0755); err != nil {
+	if err := os.MkdirAll(launchAgentsDir, 0o755); err != nil {
 		return fmt.Errorf("creating LaunchAgents directory: %w", err)
 	}
 
@@ -144,7 +144,7 @@ func installLaunchd(binaryPath string, cfg *config.Config) error {
 	_ = exec.Command("launchctl", "unload", plistPath).Run()
 
 	// Write plist file
-	if err := os.WriteFile(plistPath, []byte(plist), 0644); err != nil {
+	if err := os.WriteFile(plistPath, []byte(plist), 0o644); err != nil {
 		return fmt.Errorf("writing plist: %w", err)
 	}
 
@@ -209,7 +209,7 @@ func installSystemd(binaryPath string, cfg *config.Config) error {
 
 	// Ensure systemd user directory exists
 	systemdDir := filepath.Join(home, ".config", "systemd", "user")
-	if err := os.MkdirAll(systemdDir, 0755); err != nil {
+	if err := os.MkdirAll(systemdDir, 0o755); err != nil {
 		return fmt.Errorf("creating systemd directory: %w", err)
 	}
 
@@ -225,12 +225,12 @@ func installSystemd(binaryPath string, cfg *config.Config) error {
 	_ = exec.Command("systemctl", "--user", "disable", "nightshift.timer").Run()
 
 	// Write service file
-	if err := os.WriteFile(servicePath, []byte(service), 0644); err != nil {
+	if err := os.WriteFile(servicePath, []byte(service), 0o644); err != nil {
 		return fmt.Errorf("writing service file: %w", err)
 	}
 
 	// Write timer file
-	if err := os.WriteFile(timerPath, []byte(timer), 0644); err != nil {
+	if err := os.WriteFile(timerPath, []byte(timer), 0o644); err != nil {
 		return fmt.Errorf("writing timer file: %w", err)
 	}
 
@@ -378,7 +378,7 @@ func installCron(binaryPath string, cfg *config.Config) error {
 }
 
 // runUninstall implements the uninstall command
-func runUninstall(cmd *cobra.Command, args []string) error {
+func runUninstall(_ *cobra.Command, _ []string) error {
 	var errors []string
 	removed := false
 
@@ -551,7 +551,7 @@ func parseScheduleTime(cfg *config.Config) (hour, minute int) {
 func getLogPath(logType string) string {
 	home, _ := os.UserHomeDir()
 	logDir := filepath.Join(home, ".local", "share", "nightshift", "logs")
-	_ = os.MkdirAll(logDir, 0755)
+	_ = os.MkdirAll(logDir, 0o755)
 
 	switch logType {
 	case "stdout":

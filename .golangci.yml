@@ -1,0 +1,11 @@
+# golangci-lint configuration (v1.x format, used by `make lint`).
+# Enables style linters on top of the defaults
+# (errcheck, gosimple, govet, ineffassign, staticcheck, unused).
+linters:
+  enable:
+    - revive
+    - gofumpt
+    - goimports
+    - misspell
+    - unconvert
+    - whitespace

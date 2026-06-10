@@ -44,7 +44,7 @@ func init() {
 	rootCmd.AddCommand(previewCmd)
 }
 
-func runPreview(cmd *cobra.Command, args []string) error {
+func runPreview(cmd *cobra.Command, _ []string) error {
 	runs, _ := cmd.Flags().GetInt("runs")
 	projectPath, _ := cmd.Flags().GetString("project")
 	taskFilter, _ := cmd.Flags().GetString("task")
@@ -265,7 +265,7 @@ func buildPreviewResult(cfg *config.Config, database *db.DB, projects []string, 
 	orch := orchestrator.New()
 
 	if writeDir != "" {
-		if err := os.MkdirAll(writeDir, 0755); err != nil {
+		if err := os.MkdirAll(writeDir, 0o755); err != nil {
 			return nil, fmt.Errorf("create write dir: %w", err)
 		}
 	}
@@ -384,7 +384,7 @@ func buildPreviewResult(cfg *config.Config, database *db.DB, projects []string, 
 				if writeDir != "" {
 					filename := fmt.Sprintf("run-%02d-%s-%s-plan.txt", i+1, sanitizeFileName(filepath.Base(project)), scored.Definition.Type)
 					fullPath := filepath.Join(writeDir, filename)
-					if err := os.WriteFile(fullPath, []byte(prompt), 0644); err != nil {
+					if err := os.WriteFile(fullPath, []byte(prompt), 0o644); err != nil {
 						taskPreview.PromptFileError = err.Error()
 					} else {
 						taskPreview.PromptFile = fullPath

@@ -38,8 +38,8 @@ type CopilotUsageProvider interface {
 	GetResetTime(mode string) (time.Time, error)
 }
 
-// BudgetEstimate provides a resolved weekly budget with metadata.
-type BudgetEstimate struct {
+// Estimate provides a resolved weekly budget with metadata.
+type Estimate struct {
 	WeeklyTokens int64
 	Source       string
 	Confidence   string
@@ -47,9 +47,9 @@ type BudgetEstimate struct {
 	Variance     float64
 }
 
-// BudgetSource provides calibrated or external budget estimates.
-type BudgetSource interface {
-	GetBudget(provider string) (BudgetEstimate, error)
+// Source provides calibrated or external budget estimates.
+type Source interface {
+	GetBudget(provider string) (Estimate, error)
 }
 
 // UsedPercentSourceProvider reports where the last used-percent value came from.
@@ -72,7 +72,7 @@ type Manager struct {
 	claude       ClaudeUsageProvider
 	codex        CodexUsageProvider
 	copilot      CopilotUsageProvider
-	budgetSource BudgetSource
+	budgetSource Source
 	trend        TrendAnalyzer
 	nowFunc      func() time.Time // for testing
 }
@@ -92,8 +92,8 @@ func NewManager(cfg *config.Config, claude ClaudeUsageProvider, codex CodexUsage
 	return mgr
 }
 
-// WithBudgetSource injects a BudgetSource for calibrated budgets.
-func WithBudgetSource(source BudgetSource) Option {
+// WithBudgetSource injects a Source for calibrated budgets.
+func WithBudgetSource(source Source) Option {
 	return func(m *Manager) {
 		m.budgetSource = source
 	}
@@ -119,7 +119,7 @@ type AllowanceResult struct {
 	Mode               string  // "daily" or "weekly"
 	RemainingDays      int     // Days until reset (weekly mode only)
 	Multiplier         float64 // End-of-week multiplier (weekly mode only)
-	BudgetSource       string  // calibrated, api, config
+	Source             string  // calibrated, api, config
 	BudgetConfidence   string  // none, low, medium, high
 	BudgetSampleCount  int     // number of samples used
 }
@@ -185,7 +185,7 @@ func (m *Manager) CalculateAllowance(provider string) (*AllowanceResult, error) 
 			}
 		}
 	}
-	result.BudgetSource = estimate.Source
+	result.Source = estimate.Source
 	result.BudgetConfidence = estimate.Confidence
 	result.BudgetSampleCount = estimate.SampleCount
 	result.WeeklyBudget = weeklyBudget
@@ -251,8 +251,8 @@ func (m *Manager) applyReserve(result *AllowanceResult, reservePercent int) *All
 	return result
 }
 
-func (m *Manager) resolveBudget(provider string) (BudgetEstimate, error) {
-	estimate := BudgetEstimate{
+func (m *Manager) resolveBudget(provider string) (Estimate, error) {
+	estimate := Estimate{
 		WeeklyTokens: int64(m.cfg.GetProviderBudget(provider)),
 		Source:       "config",
 	}
@@ -454,7 +454,7 @@ func NewTracker(limitCents int64) *Tracker {
 }
 
 // Record logs spending for a provider.
-func (t *Tracker) Record(provider string, tokens int, costCents int64) {
+func (t *Tracker) Record(provider string, _ int, costCents int64) {
 	t.spent[provider] += costCents
 }
 

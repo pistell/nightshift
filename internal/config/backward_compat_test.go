@@ -22,7 +22,7 @@ logging:
   level: info
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(oldConfigContent), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(oldConfigContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -58,7 +58,7 @@ providers:
     dangerously_skip_permissions: true
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(oldConfigWithDangerous), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(oldConfigWithDangerous), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -90,7 +90,7 @@ providers:
     dangerously_bypass_approvals_and_sandbox: false
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(configWithSafe), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(configWithSafe), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -123,7 +123,7 @@ providers:
     enabled: true
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(mixedConfig), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(mixedConfig), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -210,7 +210,7 @@ budget:
   max_percent: 75
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(oldConfig), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(oldConfig), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -240,7 +240,7 @@ func TestBackwardCompat_ProjectConfigMerging(t *testing.T) {
 
 	// Global config
 	globalDir := filepath.Join(tmpDir, "global")
-	if err := os.MkdirAll(globalDir, 0755); err != nil {
+	if err := os.MkdirAll(globalDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	globalConfigPath := filepath.Join(globalDir, "config.yaml")
@@ -253,13 +253,13 @@ providers:
     enabled: true
     dangerously_skip_permissions: false
 `
-	if err := os.WriteFile(globalConfigPath, []byte(globalContent), 0644); err != nil {
+	if err := os.WriteFile(globalConfigPath, []byte(globalContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
 	// Project config (partial override)
 	projectDir := filepath.Join(tmpDir, "project")
-	if err := os.MkdirAll(projectDir, 0755); err != nil {
+	if err := os.MkdirAll(projectDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	projectConfigPath := filepath.Join(projectDir, "nightshift.yaml")
@@ -270,7 +270,7 @@ providers:
   claude:
     dangerously_skip_permissions: true
 `
-	if err := os.WriteFile(projectConfigPath, []byte(projectContent), 0644); err != nil {
+	if err := os.WriteFile(projectConfigPath, []byte(projectContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -304,7 +304,7 @@ budget:
   mode: daily
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(minimalConfig), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(minimalConfig), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -347,7 +347,7 @@ providers:
     data_path: ~/.codex
 `
 	configPath := filepath.Join(tmpDir, "nightshift.yaml")
-	if err := os.WriteFile(configPath, []byte(config), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(config), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

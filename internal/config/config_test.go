@@ -263,7 +263,7 @@ budget:
 logging:
   level: debug
 `
-	if err := os.WriteFile(configPath, []byte(configContent), 0644); err != nil {
+	if err := os.WriteFile(configPath, []byte(configContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -292,7 +292,7 @@ func TestLoadFromPaths_MergeConfigs(t *testing.T) {
 
 	// Create global config
 	globalDir := filepath.Join(tmpDir, "global")
-	if err := os.MkdirAll(globalDir, 0755); err != nil {
+	if err := os.MkdirAll(globalDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	globalConfig := filepath.Join(globalDir, "config.yaml")
@@ -303,13 +303,13 @@ budget:
 logging:
   level: info
 `
-	if err := os.WriteFile(globalConfig, []byte(globalContent), 0644); err != nil {
+	if err := os.WriteFile(globalConfig, []byte(globalContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
 	// Create project config
 	projectDir := filepath.Join(tmpDir, "project")
-	if err := os.MkdirAll(projectDir, 0755); err != nil {
+	if err := os.MkdirAll(projectDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	projectConfig := filepath.Join(projectDir, "nightshift.yaml")
@@ -319,7 +319,7 @@ budget:
 logging:
   level: debug
 `
-	if err := os.WriteFile(projectConfig, []byte(projectContent), 0644); err != nil {
+	if err := os.WriteFile(projectConfig, []byte(projectContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

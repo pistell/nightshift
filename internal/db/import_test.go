@@ -20,7 +20,7 @@ func TestImportLegacyStateSuccess(t *testing.T) {
 	defer func() { _ = database.Close() }()
 
 	legacyPath := filepath.Join(home, ".local", "share", "nightshift", "state", legacyStateFile)
-	if err := os.MkdirAll(filepath.Dir(legacyPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(legacyPath), 0o755); err != nil {
 		t.Fatalf("mkdir legacy dir: %v", err)
 	}
 
@@ -60,7 +60,7 @@ func TestImportLegacyStateSuccess(t *testing.T) {
 	if err != nil {
 		t.Fatalf("marshal legacy: %v", err)
 	}
-	if err := os.WriteFile(legacyPath, payload, 0644); err != nil {
+	if err := os.WriteFile(legacyPath, payload, 0o644); err != nil {
 		t.Fatalf("write legacy file: %v", err)
 	}
 
@@ -97,10 +97,10 @@ func TestImportLegacyStateSkipsWhenDataExists(t *testing.T) {
 	}
 
 	legacyPath := filepath.Join(home, ".local", "share", "nightshift", "state", legacyStateFile)
-	if err := os.MkdirAll(filepath.Dir(legacyPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(legacyPath), 0o755); err != nil {
 		t.Fatalf("mkdir legacy dir: %v", err)
 	}
-	if err := os.WriteFile(legacyPath, []byte(`{"version":1}`), 0644); err != nil {
+	if err := os.WriteFile(legacyPath, []byte(`{"version":1}`), 0o644); err != nil {
 		t.Fatalf("write legacy file: %v", err)
 	}
 
@@ -130,10 +130,10 @@ func TestImportLegacyStateParseFailureKeepsFile(t *testing.T) {
 	defer func() { _ = database.Close() }()
 
 	legacyPath := filepath.Join(home, ".local", "share", "nightshift", "state", legacyStateFile)
-	if err := os.MkdirAll(filepath.Dir(legacyPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(legacyPath), 0o755); err != nil {
 		t.Fatalf("mkdir legacy dir: %v", err)
 	}
-	if err := os.WriteFile(legacyPath, []byte(`{"version":`), 0644); err != nil {
+	if err := os.WriteFile(legacyPath, []byte(`{"version":`), 0o644); err != nil {
 		t.Fatalf("write legacy file: %v", err)
 	}
 
