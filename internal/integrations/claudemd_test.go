@@ -71,7 +71,7 @@ A test project.
 - Implement feature X
 - Fix bug Y
 `
-	if err := os.WriteFile(filepath.Join(tmpDir, "claude.md"), []byte(content), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(tmpDir, "claude.md"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -110,7 +110,7 @@ func TestClaudeMDReader_Read_CaseSensitive(t *testing.T) {
 
 	content := "# Test"
 	// Write CLAUDE.md (uppercase)
-	if err := os.WriteFile(filepath.Join(tmpDir, "CLAUDE.md"), []byte(content), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(tmpDir, "CLAUDE.md"), []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

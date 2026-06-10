@@ -130,7 +130,7 @@ func TestValidateWriteAccess(t *testing.T) {
 
 			// Create first run file if not first run
 			if !tt.firstRun {
-				_ = os.MkdirAll(filepath.Dir(firstRunFile), 0755)
+				_ = os.MkdirAll(filepath.Dir(firstRunFile), 0o755)
 				f, _ := os.Create(firstRunFile)
 				_ = f.Close()
 			}
@@ -288,7 +288,7 @@ func TestEnableWrites(t *testing.T) {
 	}
 
 	// Mark not first run
-	_ = os.MkdirAll(filepath.Dir(cfg.FirstRunFile), 0755)
+	_ = os.MkdirAll(filepath.Dir(cfg.FirstRunFile), 0o755)
 	f, _ := os.Create(cfg.FirstRunFile)
 	_ = f.Close()
 

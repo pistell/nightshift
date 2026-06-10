@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	// Register the pure-Go SQLite driver with database/sql.
 	_ "modernc.org/sqlite"
 )
 
@@ -31,7 +32,7 @@ func Open(dbPath string) (*DB, error) {
 
 	resolved := expandPath(dbPath)
 	// SECURITY: Use 0700 (rwx------) for database directory to restrict access to owner only
-	if err := os.MkdirAll(filepath.Dir(resolved), 0700); err != nil {
+	if err := os.MkdirAll(filepath.Dir(resolved), 0o700); err != nil {
 		return nil, fmt.Errorf("creating db dir: %w", err)
 	}
 

@@ -64,7 +64,7 @@ func NewAuditLogger(logDir string) (*AuditLogger, error) {
 	}
 
 	// Ensure audit directory exists with restricted permissions
-	if err := os.MkdirAll(logDir, 0700); err != nil {
+	if err := os.MkdirAll(logDir, 0o700); err != nil {
 		return nil, fmt.Errorf("creating audit log dir: %w", err)
 	}
 
@@ -90,7 +90,7 @@ func (l *AuditLogger) openLogFile() error {
 	path := filepath.Join(l.logDir, filename)
 
 	// Open in append-only mode
-	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0600)
+	f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o600)
 	if err != nil {
 		return fmt.Errorf("opening audit log: %w", err)
 	}

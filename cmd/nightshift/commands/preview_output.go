@@ -76,7 +76,7 @@ func renderPreviewText(result *previewResult, opts previewTextOptions) string {
 				formatTokens64(summary.allowance.Allowance),
 				summary.allowance.UsedPercent,
 				formatTokens64(summary.allowance.WeeklyBudget),
-				summary.allowance.BudgetSource)
+				summary.allowance.Source)
 			if summary.allowance.Allowance == 0 && summary.allowance.PredictedUsage > 0 {
 				line += fmt.Sprintf(" [daytime reserve: %s]", formatTokens64(summary.allowance.PredictedUsage))
 			}
@@ -272,7 +272,7 @@ func renderBudgetText(b *strings.Builder, allowance *budget.AllowanceResult, ind
 	}
 	b.WriteString(indent)
 	fmt.Fprintf(b, "Budget source: %s (confidence=%s, samples=%d)\n",
-		allowance.BudgetSource,
+		allowance.Source,
 		allowance.BudgetConfidence,
 		allowance.BudgetSampleCount)
 }
@@ -347,7 +347,7 @@ func renderDiagnosticsText(b *strings.Builder, styles previewStyles, diagnostics
 	renderCooldownsText(b, styles, diagnostics.Cooldowns, indent)
 }
 
-func renderCooldownsText(b *strings.Builder, styles previewStyles, cooldowns []previewCooldownEntry, indent string) {
+func renderCooldownsText(b *strings.Builder, _ previewStyles, cooldowns []previewCooldownEntry, indent string) {
 	if len(cooldowns) == 0 {
 		return
 	}
@@ -540,7 +540,7 @@ func buildPreviewJSON(result *previewResult) previewJSON {
 		entry.WeeklyBudget = summary.allowance.WeeklyBudget
 		entry.ReserveAmount = summary.allowance.ReserveAmount
 		entry.PredictedUsage = summary.allowance.PredictedUsage
-		entry.Source = summary.allowance.BudgetSource
+		entry.Source = summary.allowance.Source
 		entry.Confidence = summary.allowance.BudgetConfidence
 		entry.Samples = summary.allowance.BudgetSampleCount
 		budgets = append(budgets, entry)
@@ -562,7 +562,7 @@ func buildPreviewJSON(result *previewResult) previewJSON {
 					Mode:           project.Budget.Mode,
 					RemainingDays:  project.Budget.RemainingDays,
 					Multiplier:     project.Budget.Multiplier,
-					Source:         project.Budget.BudgetSource,
+					Source:         project.Budget.Source,
 					Confidence:     project.Budget.BudgetConfidence,
 					Samples:        project.Budget.BudgetSampleCount,
 				}

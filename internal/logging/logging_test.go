@@ -135,7 +135,7 @@ func TestLogRotation(t *testing.T) {
 
 	for _, date := range oldDates {
 		filename := filepath.Join(tmpDir, "nightshift-"+date+".log")
-		if err := os.WriteFile(filename, []byte("test"), 0644); err != nil {
+		if err := os.WriteFile(filename, []byte("test"), 0o644); err != nil {
 			t.Fatalf("failed to create test log file: %v", err)
 		}
 	}
@@ -182,7 +182,7 @@ func TestLogFiles(t *testing.T) {
 
 	for _, date := range dates {
 		filename := filepath.Join(tmpDir, "nightshift-"+date+".log")
-		if err := os.WriteFile(filename, []byte("test"), 0644); err != nil {
+		if err := os.WriteFile(filename, []byte("test"), 0o644); err != nil {
 			t.Fatalf("failed to create test log file: %v", err)
 		}
 	}

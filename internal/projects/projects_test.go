@@ -17,9 +17,9 @@ func TestExpandGlobPatterns(t *testing.T) {
 	proj1 := filepath.Join(tmpDir, "proj1")
 	proj2 := filepath.Join(tmpDir, "proj2")
 	archived := filepath.Join(tmpDir, "archived")
-	_ = os.Mkdir(proj1, 0755)
-	_ = os.Mkdir(proj2, 0755)
-	_ = os.Mkdir(archived, 0755)
+	_ = os.Mkdir(proj1, 0o755)
+	_ = os.Mkdir(proj2, 0o755)
+	_ = os.Mkdir(archived, 0o755)
 
 	tests := []struct {
 		name     string
@@ -174,7 +174,7 @@ tasks:
     - lint
 `
 	cfgPath := filepath.Join(tmpDir, config.ProjectConfigName)
-	if err := os.WriteFile(cfgPath, []byte(projectCfg), 0644); err != nil {
+	if err := os.WriteFile(cfgPath, []byte(projectCfg), 0o644); err != nil {
 		t.Fatalf("failed to write config: %v", err)
 	}
 
@@ -262,7 +262,7 @@ func TestIsProjectPath(t *testing.T) {
 	}
 
 	// Add .git
-	_ = os.Mkdir(filepath.Join(tmpDir, ".git"), 0755)
+	_ = os.Mkdir(filepath.Join(tmpDir, ".git"), 0o755)
 	if !IsProjectPath(tmpDir) {
 		t.Error("dir with .git should be a project")
 	}
@@ -275,13 +275,13 @@ func TestDiscoverProjectsInDir(t *testing.T) {
 	proj1 := filepath.Join(tmpDir, "proj1")
 	proj2 := filepath.Join(tmpDir, "proj2")
 	notProj := filepath.Join(tmpDir, "not-a-project")
-	_ = os.Mkdir(proj1, 0755)
-	_ = os.Mkdir(proj2, 0755)
-	_ = os.Mkdir(notProj, 0755)
+	_ = os.Mkdir(proj1, 0o755)
+	_ = os.Mkdir(proj2, 0o755)
+	_ = os.Mkdir(notProj, 0o755)
 
 	// Make proj1 and proj2 look like projects
-	_ = os.WriteFile(filepath.Join(proj1, "go.mod"), []byte("module proj1"), 0644)
-	_ = os.WriteFile(filepath.Join(proj2, "package.json"), []byte("{}"), 0644)
+	_ = os.WriteFile(filepath.Join(proj1, "go.mod"), []byte("module proj1"), 0o644)
+	_ = os.WriteFile(filepath.Join(proj2, "package.json"), []byte("{}"), 0o644)
 
 	projects, err := DiscoverProjectsInDir(tmpDir)
 	if err != nil {
@@ -299,8 +299,8 @@ func TestResolverDiscoverProjects(t *testing.T) {
 	// Create project directories
 	proj1 := filepath.Join(tmpDir, "proj1")
 	proj2 := filepath.Join(tmpDir, "proj2")
-	_ = os.Mkdir(proj1, 0755)
-	_ = os.Mkdir(proj2, 0755)
+	_ = os.Mkdir(proj1, 0o755)
+	_ = os.Mkdir(proj2, 0o755)
 
 	cfg := &config.Config{
 		Projects: []config.ProjectConfig{
@@ -324,9 +324,9 @@ func TestResolverWithGlobPattern(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	// Create project directories
-	_ = os.Mkdir(filepath.Join(tmpDir, "proj1"), 0755)
-	_ = os.Mkdir(filepath.Join(tmpDir, "proj2"), 0755)
-	_ = os.Mkdir(filepath.Join(tmpDir, "archived"), 0755)
+	_ = os.Mkdir(filepath.Join(tmpDir, "proj1"), 0o755)
+	_ = os.Mkdir(filepath.Join(tmpDir, "proj2"), 0o755)
+	_ = os.Mkdir(filepath.Join(tmpDir, "archived"), 0o755)
 
 	cfg := &config.Config{
 		Projects: []config.ProjectConfig{

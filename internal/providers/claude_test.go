@@ -25,7 +25,7 @@ func TestParseStatsCache_Valid(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -67,7 +67,7 @@ func TestParseStatsCache_Invalid(t *testing.T) {
 	tmpDir := t.TempDir()
 	statsPath := filepath.Join(tmpDir, "stats-cache.json")
 
-	if err := os.WriteFile(statsPath, []byte("invalid json"), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte("invalid json"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -160,7 +160,7 @@ func TestParseSessionJSONL(t *testing.T) {
 {"type":"assistant","message":{"model":"claude-sonnet-4-20250514","usage":{"input_tokens":200,"output_tokens":100,"cache_read_input_tokens":30,"cache_creation_input_tokens":0}}}
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -190,7 +190,7 @@ func TestParseSessionJSONL_EmptyFile(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionPath := filepath.Join(tmpDir, "session.jsonl")
 
-	if err := os.WriteFile(sessionPath, []byte(""), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(""), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -211,7 +211,7 @@ func TestParseSessionJSONL_NoUsage(t *testing.T) {
 {"type":"assistant","message":{"content":"Hi!"}}
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -234,7 +234,7 @@ func TestParseSessionJSONL_LargeLines(t *testing.T) {
 {"type":"assistant","message":{"model":"claude-sonnet-4-20250514","usage":{"input_tokens":500,"output_tokens":100,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -262,7 +262,7 @@ func TestClaudeProvider_GetTodayUsage(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -310,7 +310,7 @@ func TestClaudeProvider_GetWeeklyUsage(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -339,7 +339,7 @@ func TestClaudeProvider_GetUsedPercent_Daily(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -373,7 +373,7 @@ func TestClaudeProvider_GetUsedPercent_Weekly(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -400,7 +400,7 @@ func TestClaudeProvider_GetUsedPercent_SourceStatsCache(t *testing.T) {
 			{"date": "` + today + `", "tokensByModel": {"model": 50000}}
 		]
 	}`
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -416,7 +416,7 @@ func TestClaudeProvider_GetUsedPercent_SourceStatsCache(t *testing.T) {
 func TestClaudeProvider_GetUsedPercent_SourceJSONLFallback(t *testing.T) {
 	tmpDir := t.TempDir()
 	projDir := filepath.Join(tmpDir, "projects", "myproj")
-	if err := os.MkdirAll(projDir, 0755); err != nil {
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -469,7 +469,7 @@ func TestClaudeProvider_GetDailyStats(t *testing.T) {
 		]
 	}`
 
-	if err := os.WriteFile(statsPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(statsPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -504,7 +504,7 @@ func TestClaudeProvider_ListSessionFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 	projectsDir := filepath.Join(tmpDir, "projects", "some-project")
 
-	if err := os.MkdirAll(projectsDir, 0755); err != nil {
+	if err := os.MkdirAll(projectsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -513,13 +513,13 @@ func TestClaudeProvider_ListSessionFiles(t *testing.T) {
 		filepath.Join(projectsDir, "session2.jsonl"),
 	}
 	for _, s := range sessions {
-		if err := os.WriteFile(s, []byte("{}"), 0644); err != nil {
+		if err := os.WriteFile(s, []byte("{}"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
 
 	// Create a non-JSONL file (should be ignored)
-	if err := os.WriteFile(filepath.Join(projectsDir, "notes.txt"), []byte("notes"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(projectsDir, "notes.txt"), []byte("notes"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -589,7 +589,7 @@ func TestTokenUsage_TotalTokens(t *testing.T) {
 func writeJSONLFile(t *testing.T, path string, lines []string) {
 	t.Helper()
 	content := strings.Join(lines, "\n") + "\n"
-	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -605,7 +605,7 @@ func makeAssistantLine(ts time.Time, inputTokens, outputTokens int64) string {
 func TestClaudeProvider_ScanTodayTokens(t *testing.T) {
 	tmpDir := t.TempDir()
 	projDir := filepath.Join(tmpDir, "projects", "myproj")
-	if err := os.MkdirAll(projDir, 0755); err != nil {
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -621,7 +621,7 @@ func TestClaudeProvider_ScanTodayTokens(t *testing.T) {
 
 	// Session 2: one assistant message today in a different subdir
 	projDir2 := filepath.Join(tmpDir, "projects", "otherproj")
-	if err := os.MkdirAll(projDir2, 0755); err != nil {
+	if err := os.MkdirAll(projDir2, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	writeJSONLFile(t, filepath.Join(projDir2, "s2.jsonl"), []string{
@@ -643,7 +643,7 @@ func TestClaudeProvider_ScanTodayTokens(t *testing.T) {
 func TestClaudeProvider_ScanTodayTokens_SkipsOldMessages(t *testing.T) {
 	tmpDir := t.TempDir()
 	projDir := filepath.Join(tmpDir, "projects", "myproj")
-	if err := os.MkdirAll(projDir, 0755); err != nil {
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -672,7 +672,7 @@ func TestClaudeProvider_ScanTodayTokens_SkipsOldMessages(t *testing.T) {
 func TestClaudeProvider_ScanTodayTokens_SkipsHumanMessages(t *testing.T) {
 	tmpDir := t.TempDir()
 	projDir := filepath.Join(tmpDir, "projects", "myproj")
-	if err := os.MkdirAll(projDir, 0755); err != nil {
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -710,7 +710,7 @@ func TestClaudeProvider_ScanTodayTokens_NoProjectsDir(t *testing.T) {
 func TestClaudeProvider_ScanWeeklyTokens(t *testing.T) {
 	tmpDir := t.TempDir()
 	projDir := filepath.Join(tmpDir, "projects", "myproj")
-	if err := os.MkdirAll(projDir, 0755); err != nil {
+	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 

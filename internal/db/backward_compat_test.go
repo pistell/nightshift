@@ -27,7 +27,7 @@ func TestBackwardCompat_DBDirPermissions(t *testing.T) {
 	}
 
 	mode := info.Mode().Perm()
-	expected := os.FileMode(0700)
+	expected := os.FileMode(0o700)
 
 	if mode != expected {
 		t.Errorf("DB directory permissions = %o, want %o", mode, expected)
@@ -41,7 +41,7 @@ func TestBackwardCompat_OldDatabaseStillWorks(t *testing.T) {
 	dbDirPath := filepath.Join(tmpDir, "olddb")
 
 	// Create directory with old permissions (0755)
-	if err := os.MkdirAll(dbDirPath, 0755); err != nil {
+	if err := os.MkdirAll(dbDirPath, 0o755); err != nil {
 		t.Fatal(err)
 	}
 

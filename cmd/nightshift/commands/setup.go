@@ -36,7 +36,7 @@ var setupCmd = &cobra.Command{
 
 Creates/updates the global config, validates providers, runs a snapshot, previews the next run,
 and optionally installs/enables the daemon.`,
-	RunE: func(cmd *cobra.Command, args []string) error {
+	RunE: func(_ *cobra.Command, _ []string) error {
 		model, err := newSetupModel()
 		if err != nil {
 			return err
@@ -1347,7 +1347,7 @@ func ensurePathInShell(configPath, shell, dir string) (bool, error) {
 	if configPath == "" {
 		return false, fmt.Errorf("missing shell config path")
 	}
-	if err := os.MkdirAll(filepath.Dir(configPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(configPath), 0o755); err != nil {
 		return false, err
 	}
 
@@ -1369,7 +1369,7 @@ func ensurePathInShell(configPath, shell, dir string) (bool, error) {
 		existing += "\n"
 	}
 	existing += line + "\n"
-	return true, os.WriteFile(configPath, []byte(existing), 0644)
+	return true, os.WriteFile(configPath, []byte(existing), 0o644)
 }
 
 // escapeShellPath returns a shell-safe escaped version of a path string.
@@ -1444,7 +1444,7 @@ func installNightshiftBinary(targetDir string) (string, error) {
 	}
 
 	targetDir = expandPath(targetDir)
-	if err := os.MkdirAll(targetDir, 0755); err != nil {
+	if err := os.MkdirAll(targetDir, 0o755); err != nil {
 		return "", err
 	}
 
@@ -1489,7 +1489,7 @@ func copyFile(src, dst string) error {
 	if err := out.Sync(); err != nil {
 		return err
 	}
-	return os.Chmod(dst, 0755)
+	return os.Chmod(dst, 0o755)
 }
 
 func renderEnvChecks(cfg *config.Config) string {
@@ -1910,11 +1910,11 @@ func uninstallService(service string) error {
 
 func mustExecutablePath() string {
 	path, _ := os.Executable()
-	real, err := filepath.EvalSymlinks(path)
+	resolved, err := filepath.EvalSymlinks(path)
 	if err != nil {
 		return path
 	}
-	return real
+	return resolved
 }
 
 func writeGlobalConfig(cfg *config.Config) error {
@@ -1922,7 +1922,7 @@ func writeGlobalConfig(cfg *config.Config) error {
 }
 
 func writeGlobalConfigToPath(cfg *config.Config, configPath string) error {
-	if err := os.MkdirAll(filepath.Dir(configPath), 0755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(configPath), 0o755); err != nil {
 		return fmt.Errorf("create config dir: %w", err)
 	}
 
@@ -2027,7 +2027,7 @@ func ensureGitignoreEntry(gitignorePath, entry, comment string) (bool, error) {
 
 	// SECURITY: Use 0644 for .gitignore (world-readable is acceptable for git-tracked files)
 	// but ensure proper atomic write to prevent corruption
-	return true, os.WriteFile(gitignorePath, []byte(b.String()), 0644)
+	return true, os.WriteFile(gitignorePath, []byte(b.String()), 0o644)
 }
 
 func gitignoreHasEntry(content, entry string) bool {

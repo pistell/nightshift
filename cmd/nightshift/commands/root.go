@@ -7,10 +7,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var (
-	// Version is set at build time
-	Version = "0.3.4"
-)
+// Version is set at build time
+var Version = "0.3.4"
 
 var rootCmd = &cobra.Command{
 	Use:   "nightshift",

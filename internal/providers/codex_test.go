@@ -37,7 +37,7 @@ func TestCodexParseSessionJSONL_WithRateLimits(t *testing.T) {
 		`{"used_percent":12.5,"window_minutes":10080,"resets_at":1770483200}`,
 	) + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -82,7 +82,7 @@ func TestCodexParseSessionJSONL_NoRateLimits(t *testing.T) {
 {"type":"response_item","payload":{"type":"message","role":"user"}}
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -101,7 +101,7 @@ func TestCodexParseSessionJSONL_EmptyFile(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionPath := filepath.Join(tmpDir, "session.jsonl")
 
-	if err := os.WriteFile(sessionPath, []byte(""), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(""), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -127,7 +127,7 @@ func TestCodexParseSessionJSONL_MalformedLines(t *testing.T) {
 	) + "\n" + `more invalid json
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -150,7 +150,7 @@ func TestCodexListSessionFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -159,13 +159,13 @@ func TestCodexListSessionFiles(t *testing.T) {
 		filepath.Join(sessionsDir, "session2.jsonl"),
 	}
 	for _, s := range sessions {
-		if err := os.WriteFile(s, []byte("{}"), 0644); err != nil {
+		if err := os.WriteFile(s, []byte("{}"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
 
 	// Create a non-JSONL file
-	if err := os.WriteFile(filepath.Join(sessionsDir, "notes.txt"), []byte("notes"), 0644); err != nil {
+	if err := os.WriteFile(filepath.Join(sessionsDir, "notes.txt"), []byte("notes"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -195,20 +195,20 @@ func TestCodexFindMostRecentSession(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	older := filepath.Join(sessionsDir, "older.jsonl")
 	newer := filepath.Join(sessionsDir, "newer.jsonl")
 
-	if err := os.WriteFile(older, []byte("{}"), 0644); err != nil {
+	if err := os.WriteFile(older, []byte("{}"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	pastTime := time.Now().Add(-time.Hour)
 	_ = os.Chtimes(older, pastTime, pastTime)
 
-	if err := os.WriteFile(newer, []byte("{}"), 0644); err != nil {
+	if err := os.WriteFile(newer, []byte("{}"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -238,7 +238,7 @@ func TestCodexGetRateLimits(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -248,7 +248,7 @@ func TestCodexGetRateLimits(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -294,10 +294,10 @@ func TestCodexGetRateLimits_SkipsNewestStubSession(t *testing.T) {
 		fmt.Sprintf("%02d", int(yesterday.Month())),
 		fmt.Sprintf("%02d", yesterday.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.MkdirAll(yesterdayDir, 0755); err != nil {
+	if err := os.MkdirAll(yesterdayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -306,7 +306,7 @@ func TestCodexGetRateLimits_SkipsNewestStubSession(t *testing.T) {
 	if err := os.WriteFile(withLimits, []byte(codexRateLimitsJSON(
 		`{"used_percent":34.0,"window_minutes":300,"resets_at":1769896359}`,
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
-	)), 0644); err != nil {
+	)), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	oldTime := time.Now().Add(-time.Hour)
@@ -314,7 +314,7 @@ func TestCodexGetRateLimits_SkipsNewestStubSession(t *testing.T) {
 
 	// Newest session is a stub with no rate limit data.
 	stub := filepath.Join(todayDir, "stub.jsonl")
-	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"stub"}}`+"\n"), 0644); err != nil {
+	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"stub"}}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -338,7 +338,7 @@ func TestCodexGetUsedPercent_Daily_RateLimitFallback(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -348,7 +348,7 @@ func TestCodexGetUsedPercent_Daily_RateLimitFallback(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -373,7 +373,7 @@ func TestCodexGetUsedPercent_Daily_PrefersTokens(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -382,7 +382,7 @@ func TestCodexGetUsedPercent_Daily_PrefersTokens(t *testing.T) {
 	sessionPath := filepath.Join(todayDir, "session.jsonl")
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountJSON(5000, 4000, 1000, 200, 6200) + "\n"
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -411,7 +411,7 @@ func TestCodexGetUsedPercent_Daily_TokenFallback(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -420,7 +420,7 @@ func TestCodexGetUsedPercent_Daily_TokenFallback(t *testing.T) {
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 {"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":5000,"cached_input_tokens":4000,"output_tokens":1000,"reasoning_output_tokens":200,"total_tokens":6200},"last_token_usage":{"input_tokens":100,"cached_input_tokens":50,"output_tokens":20,"reasoning_output_tokens":0,"total_tokens":120}}}}
 `
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -449,7 +449,7 @@ func TestCodexGetUsedPercent_Daily_TokensPreferredOverZeroRateLimit(t *testing.T
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -460,7 +460,7 @@ func TestCodexGetUsedPercent_Daily_TokensPreferredOverZeroRateLimit(t *testing.T
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	) + "\n" + `{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":5000,"cached_input_tokens":4000,"output_tokens":1000,"reasoning_output_tokens":200,"total_tokens":6200}}}}
 `
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -483,7 +483,7 @@ func TestCodexGetUsedPercent_Weekly(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -493,7 +493,7 @@ func TestCodexGetUsedPercent_Weekly(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -517,7 +517,7 @@ func TestCodexGetUsedPercent_Weekly_ZeroRateLimitDoesNotFallback(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -528,7 +528,7 @@ func TestCodexGetUsedPercent_Weekly_ZeroRateLimitDoesNotFallback(t *testing.T) {
 		`{"used_percent":0.0,"window_minutes":10080,"resets_at":1770483159}`,
 	) + "\n" + `{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":5000,"cached_input_tokens":4000,"output_tokens":1000,"reasoning_output_tokens":200,"total_tokens":6200}}}}
 `
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -546,7 +546,7 @@ func TestCodexGetUsedPercent_InvalidMode(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -556,7 +556,7 @@ func TestCodexGetUsedPercent_InvalidMode(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -582,7 +582,7 @@ func TestCodexGetPrimaryUsedPercent(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -592,7 +592,7 @@ func TestCodexGetPrimaryUsedPercent(t *testing.T) {
 		"",
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -611,7 +611,7 @@ func TestCodexGetSecondaryUsedPercent(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -621,7 +621,7 @@ func TestCodexGetSecondaryUsedPercent(t *testing.T) {
 		`{"used_percent":15.5,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -640,7 +640,7 @@ func TestCodexGetResetTime_Daily(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -650,7 +650,7 @@ func TestCodexGetResetTime_Daily(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -670,7 +670,7 @@ func TestCodexGetResetTime_Weekly(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -680,7 +680,7 @@ func TestCodexGetResetTime_Weekly(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -700,7 +700,7 @@ func TestCodexGetResetTime_InvalidMode(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -710,7 +710,7 @@ func TestCodexGetResetTime_InvalidMode(t *testing.T) {
 		"",
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -736,7 +736,7 @@ func TestCodexGetWindowMinutes(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -746,7 +746,7 @@ func TestCodexGetWindowMinutes(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -773,7 +773,7 @@ func TestCodexGetWindowMinutes_InvalidMode(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -783,7 +783,7 @@ func TestCodexGetWindowMinutes_InvalidMode(t *testing.T) {
 		"",
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -798,7 +798,7 @@ func TestCodexRefreshRateLimits(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "03")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -808,7 +808,7 @@ func TestCodexRefreshRateLimits(t *testing.T) {
 		"",
 	)
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -828,7 +828,7 @@ func TestCodexRefreshRateLimits(t *testing.T) {
 		`{"used_percent":50.0,"window_minutes":300,"resets_at":1769896400}`,
 		"",
 	)
-	if err := os.WriteFile(sessionPath, []byte(newContent), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(newContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -900,7 +900,7 @@ func TestCodexParseSessionTokenUsage(t *testing.T) {
 ` + codexTokenCountJSON(1000, 800, 200, 50, 1250) + "\n" +
 		codexTokenCountJSON(2000, 1600, 400, 100, 2500) + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -942,7 +942,7 @@ func TestCodexParseSessionTokenUsage_NoData(t *testing.T) {
 {"type":"response_item","payload":{"type":"message","role":"user"}}
 `
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -965,7 +965,7 @@ func TestCodexParseSessionTokenUsage_NegativeDeltaFallsBackToLatest(t *testing.T
 ` + codexTokenCountJSON(5000, 4500, 400, 100, 5500) + "\n" +
 		codexTokenCountJSON(1000, 800, 200, 50, 1250) + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -992,7 +992,7 @@ func TestCodexParseSessionTokenUsage_ClampsNegativeNonCachedInput(t *testing.T) 
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountJSON(100, 200, 50, 0, 150) + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1019,7 +1019,7 @@ func TestCodexParseSessionTokenUsage_NullInfo(t *testing.T) {
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountNoInfoJSON() + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1037,7 +1037,7 @@ func TestCodexFindMostRecentSessionWithData(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "04")
 
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1045,7 +1045,7 @@ func TestCodexFindMostRecentSessionWithData(t *testing.T) {
 	withData := filepath.Join(sessionsDir, "with-data.jsonl")
 	dataContent := `{"type":"session_meta","payload":{"id":"data-session"}}
 ` + codexTokenCountJSON(5000, 4000, 1000, 200, 6200) + "\n"
-	if err := os.WriteFile(withData, []byte(dataContent), 0644); err != nil {
+	if err := os.WriteFile(withData, []byte(dataContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	pastTime := time.Now().Add(-time.Hour)
@@ -1056,7 +1056,7 @@ func TestCodexFindMostRecentSessionWithData(t *testing.T) {
 	stubContent := `{"type":"session_meta","payload":{"id":"stub-session"}}
 {"type":"response_item","payload":{"type":"message","role":"user"}}
 `
-	if err := os.WriteFile(stub, []byte(stubContent), 0644); err != nil {
+	if err := os.WriteFile(stub, []byte(stubContent), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1095,12 +1095,12 @@ func TestCodexFindMostRecentSessionWithData_NoSessions(t *testing.T) {
 func TestCodexFindMostRecentSessionWithData_AllStubs(t *testing.T) {
 	tmpDir := t.TempDir()
 	sessionsDir := filepath.Join(tmpDir, "sessions", "2026", "02", "04")
-	if err := os.MkdirAll(sessionsDir, 0755); err != nil {
+	if err := os.MkdirAll(sessionsDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	stub := filepath.Join(sessionsDir, "stub.jsonl")
-	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"s1"}}`+"\n"), 0644); err != nil {
+	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"s1"}}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1123,7 +1123,7 @@ func TestCodexGetTodayTokenUsage(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1136,7 +1136,7 @@ func TestCodexGetTodayTokenUsage(t *testing.T) {
 	s1Content := `{"type":"session_meta","payload":{"id":"s1"}}
 ` + codexTokenCountJSON(1000, 800, 200, 50, 1250) + "\n" +
 		codexTokenCountJSON(3000, 2400, 600, 150, 3750) + "\n"
-	if err := os.WriteFile(s1, []byte(s1Content), 0644); err != nil {
+	if err := os.WriteFile(s1, []byte(s1Content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1146,13 +1146,13 @@ func TestCodexGetTodayTokenUsage(t *testing.T) {
 	s2 := filepath.Join(todayDir, "session2.jsonl")
 	s2Content := `{"type":"session_meta","payload":{"id":"s2"}}
 ` + codexTokenCountJSON(500, 400, 100, 25, 625) + "\n"
-	if err := os.WriteFile(s2, []byte(s2Content), 0644); err != nil {
+	if err := os.WriteFile(s2, []byte(s2Content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
 	// Session 3: stub, no token data
 	s3 := filepath.Join(todayDir, "session3.jsonl")
-	if err := os.WriteFile(s3, []byte(`{"type":"session_meta","payload":{"id":"s3"}}`+"\n"), 0644); err != nil {
+	if err := os.WriteFile(s3, []byte(`{"type":"session_meta","payload":{"id":"s3"}}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1208,12 +1208,12 @@ func TestCodexGetTodayTokenUsage_AllStubs(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	stub := filepath.Join(todayDir, "stub.jsonl")
-	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"s1"}}`+"\n"), 0644); err != nil {
+	if err := os.WriteFile(stub, []byte(`{"type":"session_meta","payload":{"id":"s1"}}`+"\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1236,12 +1236,12 @@ func TestCodexListTodaySessionFiles(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	for _, name := range []string{"a.jsonl", "b.jsonl", "c.txt"} {
-		if err := os.WriteFile(filepath.Join(todayDir, name), []byte("{}"), 0644); err != nil {
+		if err := os.WriteFile(filepath.Join(todayDir, name), []byte("{}"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -1283,14 +1283,14 @@ func TestCodexGetWeeklyTokenUsage(t *testing.T) {
 			fmt.Sprintf("%02d", int(date.Month())),
 			fmt.Sprintf("%02d", date.Day()),
 		)
-		if err := os.MkdirAll(dateDir, 0755); err != nil {
+		if err := os.MkdirAll(dateDir, 0o755); err != nil {
 			t.Fatal(err)
 		}
 
 		sessionPath := filepath.Join(dateDir, "session.jsonl")
 		content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountJSON(1000, 800, 200, 50, 1250) + "\n"
-		if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+		if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -1332,7 +1332,7 @@ func TestCodexGetTodayTokens(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1341,7 +1341,7 @@ func TestCodexGetTodayTokens(t *testing.T) {
 	sessionPath := filepath.Join(todayDir, "session.jsonl")
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountJSON(5000, 4000, 1000, 200, 6200) + "\n"
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1364,7 +1364,7 @@ func TestCodexGetWeeklyTokens(t *testing.T) {
 		fmt.Sprintf("%02d", int(now.Month())),
 		fmt.Sprintf("%02d", now.Day()),
 	)
-	if err := os.MkdirAll(todayDir, 0755); err != nil {
+	if err := os.MkdirAll(todayDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1372,7 +1372,7 @@ func TestCodexGetWeeklyTokens(t *testing.T) {
 	sessionPath := filepath.Join(todayDir, "session.jsonl")
 	content := `{"type":"session_meta","payload":{"id":"test"}}
 ` + codexTokenCountJSON(5000, 4000, 1000, 200, 6200) + "\n"
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -1399,7 +1399,7 @@ func TestCodexParseSessionJSONL_LargeLines(t *testing.T) {
 		`{"used_percent":10.0,"window_minutes":10080,"resets_at":1770483159}`,
 	) + "\n"
 
-	if err := os.WriteFile(sessionPath, []byte(content), 0644); err != nil {
+	if err := os.WriteFile(sessionPath, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
 

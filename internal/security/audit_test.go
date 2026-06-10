@@ -384,7 +384,7 @@ func TestReadEvents_MalformedJSON(t *testing.T) {
 	content := `{"valid": "json"}
 not valid json
 {"also": "valid"}`
-	_ = os.WriteFile(path, []byte(content), 0644)
+	_ = os.WriteFile(path, []byte(content), 0o644)
 
 	events, err := ReadEvents(path)
 	if err != nil {

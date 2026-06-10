@@ -56,7 +56,7 @@ func (c *Copilot) Name() string {
 
 // Execute runs a task via GitHub Copilot CLI.
 // Implementation note: GitHub Copilot CLI uses 'gh copilot' commands.
-func (c *Copilot) Execute(ctx context.Context, task Task) (Result, error) {
+func (c *Copilot) Execute(_ context.Context, _ Task) (Result, error) {
 	// TODO: Implement - spawn gh copilot CLI process
 	// According to GitHub docs, commands are:
 	// - gh copilot explain <code>
@@ -111,7 +111,7 @@ func (c *Copilot) LoadUsageData() (*CopilotUsageData, error) {
 // SaveUsageData writes the usage tracking file to disk.
 func (c *Copilot) SaveUsageData(data *CopilotUsageData) error {
 	// Ensure directory exists
-	if err := os.MkdirAll(c.dataPath, 0755); err != nil {
+	if err := os.MkdirAll(c.dataPath, 0o755); err != nil {
 		return fmt.Errorf("creating data directory: %w", err)
 	}
 
@@ -121,7 +121,7 @@ func (c *Copilot) SaveUsageData(data *CopilotUsageData) error {
 	}
 
 	path := c.usageFilePath()
-	if err := os.WriteFile(path, jsonData, 0644); err != nil {
+	if err := os.WriteFile(path, jsonData, 0o644); err != nil {
 		return fmt.Errorf("writing usage data: %w", err)
 	}
 

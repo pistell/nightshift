@@ -61,7 +61,6 @@ func TestCodexAgent_Execute_Success(t *testing.T) {
 		Prompt:  "fix the bug",
 		WorkDir: "/project",
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -97,7 +96,6 @@ func TestCodexAgent_Execute_JSONOutput(t *testing.T) {
 	result, err := agent.Execute(context.Background(), ExecuteOptions{
 		Prompt: "analyze code",
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -207,7 +205,7 @@ func TestCodexAgent_Execute_BinaryNotFound(t *testing.T) {
 func TestCodexAgent_Execute_WithFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "test.go")
-	if err := os.WriteFile(testFile, []byte("package main"), 0644); err != nil {
+	if err := os.WriteFile(testFile, []byte("package main"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -221,7 +219,6 @@ func TestCodexAgent_Execute_WithFiles(t *testing.T) {
 		Prompt: "review code",
 		Files:  []string{testFile},
 	})
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -255,7 +252,7 @@ func TestCodexAgent_Execute_MissingFile(t *testing.T) {
 func TestCodexAgent_ExecuteWithFiles(t *testing.T) {
 	tmpDir := t.TempDir()
 	testFile := filepath.Join(tmpDir, "main.go")
-	if err := os.WriteFile(testFile, []byte("func main() {}"), 0644); err != nil {
+	if err := os.WriteFile(testFile, []byte("func main() {}"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -266,7 +263,6 @@ func TestCodexAgent_ExecuteWithFiles(t *testing.T) {
 	agent := NewCodexAgent(WithCodexRunner(mock))
 
 	result, err := agent.ExecuteWithFiles(context.Background(), "analyze", []string{testFile}, tmpDir)
-
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -284,10 +280,10 @@ func TestCodexAgent_buildFileContext(t *testing.T) {
 	file1 := filepath.Join(tmpDir, "file1.txt")
 	file2 := filepath.Join(tmpDir, "file2.go")
 
-	if err := os.WriteFile(file1, []byte("content 1"), 0644); err != nil {
+	if err := os.WriteFile(file1, []byte("content 1"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(file2, []byte("package main"), 0644); err != nil {
+	if err := os.WriteFile(file2, []byte("package main"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 
@@ -396,7 +392,7 @@ func TestCodexAgent_ContextCancellation(t *testing.T) {
 	}
 }
 
-func TestCodexAgent_ImplementsAgentInterface(t *testing.T) {
+func TestCodexAgent_ImplementsAgentInterface(_ *testing.T) {
 	// Verify CodexAgent implements the Agent interface
 	var _ Agent = (*CodexAgent)(nil)
 }
