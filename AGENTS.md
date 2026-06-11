@@ -43,3 +43,4 @@ go test ./...
 - **Style**: Standard Go (gofmt, govet). No magic, explicit is better.
 - **Errors**: Wrap with context, don't swallow.
 - **Tests**: Table-driven, in `_test.go` files alongside code.
+- **Commit messages**: Conventional Commits (`type(scope): subject`), enforced by the commit-msg hook. See [docs/commit-conventions.md](docs/commit-conventions.md).
